@@ -107,12 +107,12 @@ async def generate(req: RecipeRequest):
     prompt = build_prompt(intro, req.cuisine, req.servings)
 
     message = client.messages.create(
-        model="Claude-sonnet-5-6",
+        model="claude-sonnet-5-6",
         max_tokens=4000,
         messages=[{"role": "user", "content": prompt}]
     )
 
-    text = message.content[0].text
+    text = "".join(b.text for b in message.content if b.type == "text")
     parsed = parse_recipe(text)
     parsed["base_servings"] = req.servings
     return {**parsed, "model": "claude-sonnet-4"}
@@ -128,12 +128,12 @@ async def find(req: FindRequest):
     prompt = build_prompt(intro, req.cuisine, req.servings)
 
     message = client.messages.create(
-        model="Claude-sonnet-5-6",
+        model="claude-sonnet-5-6",
         max_tokens=4000,
         messages=[{"role": "user", "content": prompt}]
     )
 
-    text = message.content[0].text
+    text = "".join(b.text for b in message.content if b.type == "text")
     parsed = parse_recipe(text)
     parsed["base_servings"] = req.servings
     return {**parsed, "model": "claude-sonnet-4"}
@@ -158,12 +158,12 @@ Return ONLY a JSON object with no markdown, no preamble, no explanation:
 Use realistic estimates based on the ingredients and quantities. If you truly cannot estimate a value, use "—"."""
 
     message = client.messages.create(
-        model="Claude-sonnet-5-6",
+        model="claude-sonnet-5-6",
         max_tokens=4000,
         messages=[{"role": "user", "content": prompt}]
     )
 
-    text = message.content[0].text.strip()
+    text = "".join(b.text for b in message.content if b.type == "text").strip()
     # Strip any accidental markdown fences
     text = re.sub(r"```json|```", "", text).strip()
 
@@ -200,12 +200,12 @@ Recipe text:
 {req.text}"""
 
     message = client.messages.create(
-        model="Claude-sonnet-5-6",
+        model="claude-sonnet-5-6",
         max_tokens=4000,
-        messages=[{{"role": "user", "content": prompt}}]
+        messages=[{"role": "user", "content": prompt}]
     )
 
-    text = message.content[0].text.strip()
+    text = "".join(b.text for b in message.content if b.type == "text").strip()
     text = re.sub(r"```json|```", "", text).strip()
 
     try:
