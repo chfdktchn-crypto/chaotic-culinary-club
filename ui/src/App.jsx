@@ -961,6 +961,11 @@ export default function App() {
               <RecipeDisplay recipe={genRecipe} servings={genServings} onServingsChange={setGenServings}
                 onSave={() => handleSave(genRecipe)} isSaved={isGenSaved} />
             )}
+{genRecipe && (
+  <button className="btn-secondary" onClick={handleGenerate} disabled={genLoading}>
+    ↻ Try Another Recipe
+  </button>
+)}
           </>
         )}
 
