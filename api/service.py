@@ -107,8 +107,8 @@ async def generate(req: RecipeRequest):
     prompt = build_prompt(intro, req.cuisine, req.servings)
 
     message = client.messages.create(
-        model="claude-sonnet-4-5",
-        max_tokens=1024,
+        model="Claude-sonnet-5-6",
+        max_tokens=4000,
         messages=[{"role": "user", "content": prompt}]
     )
 
@@ -128,8 +128,8 @@ async def find(req: FindRequest):
     prompt = build_prompt(intro, req.cuisine, req.servings)
 
     message = client.messages.create(
-        model="claude-sonnet-4-5",
-        max_tokens=1024,
+        model="Claude-sonnet-5-6",
+        max_tokens=4000,
         messages=[{"role": "user", "content": prompt}]
     )
 
@@ -158,8 +158,8 @@ Return ONLY a JSON object with no markdown, no preamble, no explanation:
 Use realistic estimates based on the ingredients and quantities. If you truly cannot estimate a value, use "—"."""
 
     message = client.messages.create(
-        model="claude-sonnet-4-5",
-        max_tokens=200,
+        model="Claude-sonnet-5-6",
+        max_tokens=4000,
         messages=[{"role": "user", "content": prompt}]
     )
 
@@ -200,8 +200,8 @@ Recipe text:
 {req.text}"""
 
     message = client.messages.create(
-        model="claude-sonnet-4-5",
-        max_tokens=1000,
+        model="Claude-sonnet-5-6",
+        max_tokens=4000,
         messages=[{{"role": "user", "content": prompt}}]
     )
 
